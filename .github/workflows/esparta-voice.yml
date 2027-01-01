@@ -1,0 +1,53 @@
+# Makes the Spanish voice clips for the game and saves them beside it.
+# Runs only when you press "Run workflow". It adds files to voice and nowhere else.
+name: 斯巴達語音
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency: esparta-voice
+
+jobs:
+  voice:
+    if: github.repository == 'taichishadow/un-dia-con-esparta'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write # save the clips in this repository
+      pages: write # ask GitHub Pages to show them
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: "3.12"
+
+      - name: Install the tools
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -q -y --no-install-recommends ffmpeg
+          pip install --require-hashes --only-binary=:all: -r voice-tools/requirements.txt
+
+      - name: Make the clips
+        run: python voice-tools/make_voice.py
+
+      - name: Save them beside the game
+        run: |
+          git add --all voice
+          if git diff --cached --quiet; then echo "Nothing new to save."; exit 0; fi
+          if git diff --cached --name-only | grep -v '^voice/'; then
+            echo "Unexpected files, stopping."; exit 1
+          fi
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -q -m "Add Esparta voice clips"
+          git push origin "HEAD:$GITHUB_REF_NAME"
+
+      - name: Refresh the website
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" ||
+            echo "::warning::The clips are saved, but the website was not refreshed. Any later commit will do it."

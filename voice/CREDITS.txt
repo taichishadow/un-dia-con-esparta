@@ -1,0 +1,8 @@
+The voice in this folder is synthetic speech, made with Piper (https://github.com/OHF-Voice/piper1-gpl)
+and the voice es_ES-sharvard-medium (https://huggingface.co/rhasspy/piper-voices).
+
+The voice was trained on:
+- Sharvard Corpus, University of Edinburgh, CC BY 3.0
+  https://datashare.ed.ac.uk/handle/10283/574  https://creativecommons.org/licenses/by/3.0/
+- Base model: Hi-Fi Multi-Speaker English TTS Dataset (reader 92), NVIDIA, CC BY 4.0
+  https://www.openslr.org/109/  https://creativecommons.org/licenses/by/4.0/

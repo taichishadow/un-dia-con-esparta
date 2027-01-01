@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>Un día con Esparta</title>
+<meta name="description" content="陪馬爾濟斯「斯巴達」過一天，邊玩邊學西班牙語。六個關卡、43 個單字，手機和電腦都能玩。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Un día con Esparta">
+<meta property="og:description" content="陪馬爾濟斯「斯巴達」過一天，邊玩邊學西班牙語。六個關卡、43 個單字，手機和電腦都能玩。">
+<meta property="og:url" content="https://taichishadow.github.io/un-dia-con-esparta/">
+<meta property="og:image" content="https://taichishadow.github.io/un-dia-con-esparta/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#4db6e8">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.png" sizes="96x96" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;700;800&family=Huninn&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <svg id="scene" aria-label="遊戲畫面"></svg>
+
+  <div id="home">
+    <div id="title">
+      <div><h1 lang="es">Un día con Esparta</h1><p>陪馬爾濟斯「斯巴達」過一天，牠只聽得懂西班牙語</p>
+        <button class="pill" id="dl" data-act="voice" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span id="dltext" aria-live="polite"></span></button></div>
+      <button class="round" data-act="sound" aria-label="聲音開關"></button>
+    </div>
+    <nav id="menu" aria-label="選單"><div>
+      <div class="grid" id="tiles"></div>
+      <div class="more"><button data-act="rain">餅乾雨複習</button><button data-act="book">單字本</button><button data-act="dress">自由打扮</button></div>
+    </div></nav>
+  </div>
+
+  <div id="play" hidden>
+    <div id="top">
+      <div id="bar">
+        <button class="round" data-act="home" aria-label="回首頁"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <h2><span id="name" class="es" lang="es"></span><small id="count"></small></h2>
+        <button class="round" data-act="sound" aria-label="聲音開關"></button>
+      </div>
+      <div id="bubble">
+        <div class="pic" id="bpic" hidden></div>
+        <div class="txt">
+          <p class="say es" id="say" lang="es"></p>
+          <p class="syl" id="syl"></p>
+          <p id="zh"></p>
+          <p class="fb" id="fb" aria-live="polite"></p>
+          <div class="tools" id="tools">
+            <button class="pill" data-act="hear"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h3l5 4V6L7 10z" fill="currentColor"/><path d="M15.500 9a4 4 0 010 6M18 6.500a8 8 0 010 11"/></svg>播放語音</button>
+            <button class="pill" data-act="slow">慢速</button>
+            <button class="pill" data-act="peek" id="peek">看中文</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="panel"></div>
+  </div>
+
+  <div id="sheet" hidden></div>
+</div>
+<script src="art.js"></script>
+<script src="words.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
